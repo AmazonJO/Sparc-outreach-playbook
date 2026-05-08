@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project SPARC Outreach Playbook</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8f9fb; color: #1a1a2e; min-height: 100vh; font-size: 15px; line-height: 1.6; }
+.header { background: linear-gradient(135deg, #1a1a2e, #232946); padding: 36px 28px; text-align: center; border-bottom: 3px solid #0073bb; }
+.header h1 { color: #fff; font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+.header p { color: #b0b8d0; font-size: 14px; }
+.container { max-width: 900px; margin: 0 auto; padding: 32px 20px; }
+.section { margin-bottom: 36px; }
+.section-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 14px; padding: 12px 16px; border-radius: 8px; }
+.section:nth-of-type(1) .section-title { background: linear-gradient(135deg, #0073bb, #005a94); }
+.section:nth-of-type(2) .section-title { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+.section:nth-of-type(3) .section-title { background: linear-gradient(135deg, #0891b2, #0e7490); }
+.section:nth-of-type(4) .section-title { background: linear-gradient(135deg, #059669, #047857); }
+.section:nth-of-type(5) .section-title { background: linear-gradient(135deg, #d97706, #b45309); }
+.section:nth-of-type(6) .section-title { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+.section:nth-of-type(7) .section-title { background: linear-gradient(135deg, #4f46e5, #3730a3); }
+.section:nth-of-type(8) .section-title { background: linear-gradient(135deg, #0073bb, #005a94); }
+.nav-btn { padding: 10px 20px; border-radius: 20px; border: 2px solid #e0e0e0; background: #fff; color: #1a1a2e; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.nav-btn:hover { border-color: #0073bb; color: #0073bb; }
+.nav-btn.active { background: #0073bb; color: #fff; border-color: #0073bb; }
+.card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+.card p { margin-bottom: 10px; color: #555; }
+.card ul { margin: 8px 0 12px 20px; }
+.card li { margin-bottom: 6px; color: #555; }
+.card li strong { color: #1a1a2e; }
+.message-box { background: #f5f7fa; border-left: 4px solid #0073bb; border-radius: 0 8px 8px 0; padding: 16px; margin: 12px 0; position: relative; font-size: 14px; line-height: 1.7; color: #1a1a2e; }
+.message-box .label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #0073bb; margin-bottom: 8px; letter-spacing: 0.5px; }
+.copy-btn { position: absolute; top: 10px; right: 10px; background: #0073bb; color: #fff; border: none; padding: 4px 12px; border-radius: 4px; font-size: 11px; cursor: pointer; font-weight: 600; }
+.copy-btn:hover { opacity: 0.85; }
+.bad-example { border-left-color: #dc2626; background: #fef2f2; }
+.bad-example .label { color: #dc2626; }
+.good-example { border-left-color: #16a34a; background: #f0fdf4; }
+.good-example .label { color: #16a34a; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+th { background: #f5f7fa; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #e0e0e0; }
+td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; }
+.persona-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.persona-tab { padding: 8px 16px; border-radius: 8px; border: 2px solid #e0e0e0; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.persona-tab:hover { border-color: #0073bb; }
+.persona-tab.active { background: #e8f4fd; border-color: #0073bb; color: #0073bb; }
+.persona-content { display: none; }
+.persona-content.active { display: block; }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.tag-cold { background: #e0f2fe; color: #0369a1; }
+.tag-warm { background: #fef3c7; color: #92400e; }
+.tag-hot { background: #fee2e2; color: #b91c1c; }
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+.resource-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px; transition: all 0.2s; text-decoration: none; color: #1a1a2e; display: block; }
+.resource-card:hover { border-color: #0073bb; box-shadow: 0 2px 8px rgba(0,115,187,0.1); transform: translateY(-1px); }
+.resource-card .rc-icon { font-size: 24px; margin-bottom: 8px; }
+.resource-card .rc-title { font-size: 14px; font-weight: 600; color: #0073bb; margin-bottom: 4px; }
+.resource-card .rc-desc { font-size: 12px; color: #555; }
+.dos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dos-col h3 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.dos-col ul { list-style: none; padding: 0; }
+.dos-col li { padding: 6px 0; font-size: 14px; color: #555; border-bottom: 1px solid #f0f0f0; }
+.dos-col li:last-child { border-bottom: none; }
+.do-list li::before { content: "✅ "; }
+.dont-list li::before { content: "❌ "; }
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #0073bb; color: #fff; padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; z-index: 9999; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.toast.show { opacity: 1; }
+.collapsible { background: #fff; border: 2px solid #e0e0e0; border-radius: 10px; padding: 14px 18px; margin-bottom: 8px; cursor: pointer; font-size: 15px; font-weight: 600; transition: all 0.2s; display: flex; align-items: center; gap: 10px; }
+.collapsible:hover { border-color: #0073bb; background: #f8fbff; }
+.collapsible.open { border-color: #0073bb; background: #e8f4fd; }
+.collapse-icon { font-size: 12px; transition: transform 0.2s; color: #0073bb; }
+.collapsible.open .collapse-icon { transform: rotate(90deg); }
+.collapse-content { display: none; padding-left: 12px; margin-bottom: 16px; }
+.collapse-content.open { display: block; }
+footer { text-align: center; padding: 30px 20px; color: #888; font-size: 12px; border-top: 1px solid #e0e0e0; margin-top: 40px; }
+@media (max-width: 600px) { .dos-grid { grid-template-columns: 1fr; } .resource-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Project SPARC Outreach Playbook</h1>
+  <p style="color: #fff; font-size: 16px; font-weight: 600; letter-spacing: 0.5px;">Passive Science Talent Engagement</p>
+</div>
+
+<div class="container" id="main-content">
+
+  <!-- TAB NAV -->
+  <div style="display:flex;gap:8px;margin-bottom:24px;">
+    <button class="nav-btn active" onclick="showTab('playbook')">Playbook</button>
+    <button class="nav-btn" onclick="showTab('prompts')">Outreach Drafting Tools & Prompts</button>
+  </div>
+
+  <div id="playbook-tab">
+
+  <!-- WHY -->
+  <div class="section">
+    <div class="section-title">Why This Approach Is Important</div>
+    <div class="card">
+      <p>These candidates are not on the job market. A message that says "I have a role that matches your background" will get ignored.</p>
+      <p>What gets a response: showing them you understand their research area and connecting it to something they cannot do anywhere else.</p>
+      <p><strong>Every message should answer one of these:</strong></p>
+      <ul>
+        <li><strong>What problem are we solving</strong> that they would find interesting?</li>
+        <li><strong>Who on our team has published work</strong> they would recognize?</li>
+        <li><strong>What can they build here</strong> that is bleeding edge?</li>
+      </ul>
+      <p>Lead with one of those three things. Not the job title, not the company name, not the comp.</p>
+    </div>
+  </div>
+
+  <!-- FRAMEWORK -->
+  <div class="section">
+    <div class="section-title">Outreach Sequence</div>
+    <div class="card">
+      <table>
+        <tr><th>Contact</th><th>Goal</th><th>Approach</th></tr>
+        <tr><td><strong>1st</strong></td><td>Start a conversation</td><td>Share our work in their area, ask about what they want to do next</td></tr>
+        <tr><td><strong>2nd</strong></td><td>Offer something new</td><td>Give them a resource (talk, paper, person) — don't repeat 1st contact</td></tr>
+        <tr><td><strong>3rd</strong></td><td>Direct + leave the door open</td><td>Acknowledge the silence, be brief, no pressure</td></tr>
+      </table>
+      <p><strong>Timing:</strong> Refer to the tracker for contact cadence.</p>
+    </div>
+  </div>
+
+  <!-- PERSONAS (moved before framework) -->
+  <div class="section">
+    <div class="section-title">Prospect Personas</div>
+    <div class="card">
+      <p>Identify which bucket the prospect falls into before writing your message:</p>
+      <div class="persona-tabs">
+        <button class="persona-tab active" onclick="showPersona('cold')"><span class="tag tag-cold">Cold</span> Never interacted</button>
+        <button class="persona-tab" onclick="showPersona('warm')"><span class="tag tag-warm">Warm</span> Contacted before</button>
+        <button class="persona-tab" onclick="showPersona('hot')"><span class="tag tag-hot">Hot</span> Interviewed/interned</button>
+      </div>
+      <div class="persona-content active" id="cold">
+        <ul>
+          <li>They have no context on what we do internally</li>
+          <li>Lead with our published work in their area</li>
+          <li>Make it about the research, not the company</li>
+        </ul>
+      </div>
+      <div class="persona-content" id="warm">
+        <ul>
+          <li>They've seen a recruiter message from Amazon before and ignored it</li>
+          <li>Acknowledge that this is a different kind of outreach</li>
+          <li>Lead with something new — what's changed, what we've published recently, a specific person on the team</li>
+        </ul>
+      </div>
+      <div class="persona-content" id="hot">
+        <ul>
+          <li>They have direct experience with Amazon</li>
+          <li>Acknowledge their prior connection without assuming why they didn't join</li>
+          <li>Offer to re-engage or update them on what's new with AWS and the team's work</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DO'S AND DON'TS -->
+  <div class="section">
+    <div class="section-title">Do's & Don'ts</div>
+    <div class="card">
+      <div class="dos-grid">
+        <div class="dos-col">
+          <h3>✅ Do</h3>
+          <ul class="do-list">
+            <li>Reference their research area</li>
+            <li>Share a specific publication or talk from our team</li>
+            <li>Ask about the type of work they want to do next</li>
+            <li>Keep it short (under 150 words InMail, under 200 email)</li>
+            <li>Change the angle with each contact</li>
+            <li>Offer to connect them with a science leader</li>
+          </ul>
+        </div>
+        <div class="dos-col">
+          <h3>❌ Don't</h3>
+          <ul class="dont-list">
+            <li>Claim you read their paper (unless you did)</li>
+            <li>Ask if they're "open to new opportunities"</li>
+            <li>Lead with the job title or req ID</li>
+            <li>Copy/paste the same message to multiple people</li>
+            <li>Send more than 3 outreaches</li>
+            <li>Include comp, benefits, or generic company info</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBJECT LINES -->
+  <div class="section">
+    <div class="section-title">Subject Lines & Channel Guidance</div>
+    <div class="card">
+      <div class="dos-grid">
+        <div class="dos-col">
+          <h3>Good Subject Lines</h3>
+          <ul style="list-style:none;padding:0;">
+            <li style="padding:6px 0;border-bottom:1px solid #f0f0f0;">"Your work on [topic] + what we're building at AWS"</li>
+            <li style="padding:6px 0;border-bottom:1px solid #f0f0f0;">"Thought you'd find this interesting — [team paper/talk]"</li>
+            <li style="padding:6px 0;">"Quick question about [their research area]"</li>
+          </ul>
+        </div>
+        <div class="dos-col">
+          <h3>Avoid These</h3>
+          <ul style="list-style:none;padding:0;">
+            <li style="padding:6px 0;border-bottom:1px solid #f0f0f0;">"Exciting opportunity at Amazon"</li>
+            <li style="padding:6px 0;border-bottom:1px solid #f0f0f0;">"Your profile caught my eye"</li>
+            <li style="padding:6px 0;">"Are you open to a conversation?"</li>
+          </ul>
+        </div>
+      </div>
+      <table style="margin-top:16px;">
+        <tr><th></th><th>InMail</th><th>Email</th></tr>
+        <tr><td><strong>Length</strong></td><td>Under 150 words</td><td>Under 200 words</td></tr>
+        <tr><td><strong>Tone</strong></td><td>More casual, conversational</td><td>Slightly more detailed</td></tr>
+        <tr><td><strong>Best for</strong></td><td>1st and 2nd contact</td><td>2nd and 3rd contact</td></tr>
+      </table>
+    </div>
+  </div>
+
+  </div><!-- end playbook-tab -->
+</div><!-- end container -->
+
+<div id="toast" class="toast">Copied!</div>
+
+<!-- PROMPTS TAB -->
+<div id="prompts-tab" style="display:none;" class="container">
+
+  <div class="section">
+    <div class="section-title" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">Outreach Drafting Tools & Prompts</div>
+    <div class="card">
+      <p>Use these prompts with your AI tool (Kiro, ChatGPT, etc.) to help draft personalized outreach. The better the input, the better the output.</p>
+      <h3>What to gather before prompting:</h3>
+      <ul>
+        <li><strong>Prospect's LinkedIn profile or resume</strong> — copy/paste the relevant sections</li>
+        <li><strong>Their recent publications</strong> — paper titles and topics (Google Scholar or conference proceedings)</li>
+        <li><strong>Their current company and role</strong></li>
+        <li><strong>Which persona they are</strong> — Cold, Warm, or Hot</li>
+        <li><strong>Which contact number</strong> — 1st, 2nd, or 3rd</li>
+        <li><strong>A relevant team publication or talk</strong> — from amazon.science or re:Invent (to reference in the message)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title" style="background: linear-gradient(135deg, #0891b2, #0e7490);">Prompts by Persona</div>
+
+    <!-- COLD -->
+    <div class="collapsible" onclick="toggleCollapse(this)">
+      <span class="collapse-icon">▶</span> <span class="tag tag-cold">Cold</span> — Never Interacted (3 prompts)
+    </div>
+    <div class="collapse-content">
+      <div class="card">
+        <h3>1st Contact</h3>
+        <div class="message-box">
+          <div class="label">Prompt</div>
+          <button class="copy-btn" onclick="copyMsg(this)">Copy</button>
+          I'm reaching out to a passive research scientist who has never interacted with Amazon. Write a 1st contact message (under 150 words for InMail) that:
+- References their research area (not claiming I read their paper)
+- Shares a specific publication or talk from our team that is relevant to their work
+- Mentions that we have talented researchers with freedom and flexibility to pursue stimulating research
+- Ends by asking about what they're working on and the type of work they'd want to do next
+- Does NOT mention a job title, req, comp, or ask if they're looking
+
+Here is their information:
+[PASTE LINKEDIN/RESUME EXCERPT]
+
+Their recent publications focus on: [TOPIC AREA]
+
+Our team's relevant publication to reference: [PAPER TITLE OR TALK + LINK]
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2nd Contact</h3>
+        <div class="message-box">
+          <div class="label">Prompt</div>
+          <button class="copy-btn" onclick="copyMsg(this)">Copy</button>
+          I previously reached out to this researcher with no reply. Write a 2nd contact message (under 150 words) that:
+- Takes a different angle from the 1st message
+- Shares something new — a team talk, a different paper, or offers to connect them with a specific researcher
+- Keeps it low pressure — "thought you'd find this interesting"
+- Does NOT repeat the 1st message or ask if they're looking for a job
+
+Their research area: [TOPIC]
+
+Something new to share this time: [TALK/PAPER/PERSON NAME]
+
+My 1st message was about: [BRIEF SUMMARY OF 1ST CONTACT ANGLE]
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3rd Contact</h3>
+        <div class="message-box">
+          <div class="label">Prompt</div>
+          <button class="copy-btn" onclick="copyMsg(this)">Copy</button>
+          I've reached out twice with no reply. Write a final 3rd contact message (under 100 words) that:
+- Acknowledges I've messaged before without being pushy
+- Is direct and brief
+- Says their research area is a strong match for our team's work
+- Leaves the door open ("if you're ever open to it, I'm here")
+- Ends warmly — no guilt, no pressure
+
+Their research area: [TOPIC]
+        </div>
+      </div>
+    </div>
+
+    <!-- WARM -->
+    <div class="collapsible" onclick="toggleCollapse(this)">
+      <span class="collapse-icon">▶</span> <span class="tag tag-warm">Warm</span> — Contacted Before (1 prompt)
+    </div>
+    <div class="collapse-content">
+      <div class="card">
+        <h3>1st Contact</h3>
+        <div class="message-box">
+          <div class="label">Prompt</div>
+          <button class="copy-btn" onclick="copyMsg(this)">Copy</button>
+          I'm reaching out to a researcher who has been contacted by Amazon before but never engaged. Write a 1st contact message (under 150 words) that:
+- Acknowledges this is a different kind of outreach without calling out that they ignored previous messages
+- Leads with something new — a recent team publication, a new problem area, or a specific researcher they'd work with
+- Mentions talented researchers with freedom to pursue stimulating research
+- Asks about the type of work they'd want to do next
+- Does NOT mention a job title, req, or comp
+
+Their research area: [TOPIC]
+Their current role: [COMPANY/TITLE]
+Something new since they were last contacted: [NEW PAPER/TEAM/PROBLEM]
+        </div>
+      </div>
+    </div>
+
+    <!-- HOT -->
+    <div class="collapsible" onclick="toggleCollapse(this)">
+      <span class="collapse-icon">▶</span> <span class="tag tag-hot">Hot</span> — Interviewed/Interned (1 prompt)
+    </div>
+    <div class="collapse-content">
+      <div class="card">
+        <h3>1st Contact</h3>
+        <div class="message-box">
+          <div class="label">Prompt</div>
+          <button class="copy-btn" onclick="copyMsg(this)">Copy</button>
+          I'm reaching out to a researcher who previously interviewed at or interned with Amazon. Write a 1st contact message (under 150 words) that:
+- References their prior connection to Amazon without being presumptuous about why they didn't join
+- Focuses on what's different now — new team, new problems, new leadership, or new research directions
+- Mentions talented researchers with freedom to pursue stimulating research
+- Asks about the type of work they'd want to do next
+- Does NOT mention a job title, req, or comp
+
+Their prior Amazon interaction: [INTERVIEWED/INTERNED, WHEN, WHICH TEAM]
+Their current role: [COMPANY/TITLE]
+Their research area: [TOPIC]
+What's different now: [NEW TEAM/PROBLEM/DIRECTION]
+        </div>
+      </div>
+    </div>
+
+    <!-- REPLY -->
+    <div class="collapsible" onclick="toggleCollapse(this)">
+      <span class="collapse-icon">▶</span> 🟢 When They Reply (1 prompt)
+    </div>
+    <div class="collapse-content">
+      <div class="card">
+        <h3>Response to Interest</h3>
+        <div class="message-box">
+          <div class="label">Prompt</div>
+          <button class="copy-btn" onclick="copyMsg(this)">Copy</button>
+          A passive research scientist replied with interest to my outreach. Write a response (under 100 words) that:
+- Thanks them for being open to it
+- Offers to connect them with a science leader for a casual conversation about the work
+- Makes clear this is NOT an interview — just a peer-to-peer exchange of ideas
+- Asks if they'd be open to that
+
+Their reply said: [PASTE THEIR REPLY]
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RESOURCES (moved from playbook tab) -->
+  <div class="section">
+    <div class="section-title" style="background: linear-gradient(135deg, #0073bb, #005a94);">Resources & Links</div>
+    <div class="resource-grid">
+      <a href="https://www.amazon.science/" target="_blank" class="resource-card">
+        <div class="rc-icon">📄</div>
+        <div class="rc-title">amazon.science</div>
+        <div class="rc-desc">Search by researcher name or topic — find our team's publications</div>
+      </a>
+      <a href="https://www.amazon.science/publications" target="_blank" class="resource-card">
+        <div class="rc-icon">📚</div>
+        <div class="rc-title">Publications by Conference</div>
+        <div class="rc-desc">Filter by CVPR, ECCV, ICCV and year (2023-2025)</div>
+      </a>
+      <a href="https://aws.amazon.com/ai/agentic-ai/" target="_blank" class="resource-card">
+        <div class="rc-icon">🤖</div>
+        <div class="rc-title">AWS Agentic AI Solutions</div>
+        <div class="rc-desc">Overview of agentic AI work at AWS — safe to share with candidates</div>
+      </a>
+      <a href="https://aws.amazon.com/what-is/agentic-ai/" target="_blank" class="resource-card">
+        <div class="rc-icon">💡</div>
+        <div class="rc-title">What is Agentic AI</div>
+        <div class="rc-desc">AWS explainer on the space — good for context</div>
+      </a>
+      <a href="https://aws.amazon.com/bedrock/" target="_blank" class="resource-card">
+        <div class="rc-icon">🏗️</div>
+        <div class="rc-title">Amazon Bedrock</div>
+        <div class="rc-desc">The platform powering genAI applications and agents</div>
+      </a>
+      <a href="https://www.youtube.com/c/AWSEventsChannel" target="_blank" class="resource-card">
+        <div class="rc-icon">🎬</div>
+        <div class="rc-title">AWS re:Invent Recordings</div>
+        <div class="rc-desc">Search by topic or speaker name for team talks</div>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=aws+re:mars" target="_blank" class="resource-card">
+        <div class="rc-icon">🚀</div>
+        <div class="rc-title">AWS re:Mars Recordings</div>
+        <div class="rc-desc">AI/ML focused talks and presentations</div>
+      </a>
+      <a href="https://scholar.google.com/" target="_blank" class="resource-card">
+        <div class="rc-icon">🔍</div>
+        <div class="rc-title">Google Scholar</div>
+        <div class="rc-desc">Look up candidate publications and citation counts</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- KIRO STEERING FILE -->
+  <div class="section">
+    <div class="section-title" style="background: linear-gradient(135deg, #4f46e5, #3730a3);">Using with Kiro (Steering File)</div>
+    <div class="card">
+      <p>If you use Kiro, you can add a "steering file" so Kiro automatically follows the SPARC outreach rules every time you ask it to draft a message. Think of it like giving Kiro a cheat sheet it reads before helping you.</p>
+      
+      <h3>What is a steering file?</h3>
+      <p>It's a simple text file that lives in your workspace folder. Kiro reads it and uses it as instructions. You set it up once and never think about it again.</p>
+
+      <h3>How to set it up (one-time, takes 2 minutes):</h3>
+      <ol style="margin: 12px 0 12px 20px; color: #555;">
+        <li style="margin-bottom: 10px;"><strong>Open Kiro</strong> and make sure you have a workspace open (any folder you work from)</li>
+        <li style="margin-bottom: 10px;"><strong>Click the Copy button</strong> on the steering file content below</li>
+        <li style="margin-bottom: 10px;"><strong>In Kiro chat, type:</strong> "Save this as a file at .kiro/steering/sparc-outreach.md:" and then paste the content you just copied right after it</li>
+        <li style="margin-bottom: 10px;"><strong>Kiro will create the file for you.</strong> You're done.</li>
+      </ol>
+      <p style="color: #555; font-size: 13px; margin-top: 8px;"><em>If you get stuck, ask Jo for help.</em></p>
+
+      <h3>How to use it day-to-day:</h3>
+      <p>When you want to draft outreach, just tell Kiro what you need. Here are examples of what to type in chat:</p>
+      <div class="message-box" style="margin-top: 8px;">
+        <div class="label">Example — 1st contact, cold prospect</div>
+        Draft a 1st contact InMail for Dr. Sarah Chen. She's a Research Scientist at Meta FAIR working on temporal grounding and video understanding. She published at CVPR 2024. Cold persona. Reference our ECCV paper on multi-modal video reasoning.
+      </div>
+      <div class="message-box" style="margin-top: 8px;">
+        <div class="label">Example — 2nd contact, no reply</div>
+        Draft a 2nd contact for Sarah Chen. She didn't reply to my first message which was about our ECCV paper. This time share the re:Mars talk by [Name] on video understanding and agentic systems.
+      </div>
+      <div class="message-box" style="margin-top: 8px;">
+        <div class="label">Example — warm prospect</div>
+        Draft a 1st contact for Dr. James Park. He was contacted by Amazon 6 months ago but never replied. He's at Google DeepMind working on multi-modal LLMs. Warm persona. Lead with what's new on our team since then.
+      </div>
+
+      <h3>What the steering file contains (for reference):</h3>
+      <p>You don't need to memorize this — Kiro reads it automatically. This is just what's inside the file:</p>
+      <div class="message-box">
+        <div class="label">Contents of .kiro/steering/sparc-outreach.md</div>
+        <button class="copy-btn" onclick="copyMsg(this)">Copy</button>
+        ---
+inclusion: manual
+description: SPARC passive science outreach framework — use when drafting outreach to research scientists
+---
+
+# SPARC Outreach Framework
+
+When drafting outreach messages for passive science talent, follow these rules:
+
+## Core Principles
+- These prospects are NOT on the job market — do not treat them like active candidates
+- Every message must answer one of: What problem are we solving? Who on our team has published work they'd recognize? What can they build here that is bleeding edge?
+- Lead with research, not the role
+
+## Message Rules
+- Never claim to have read their paper (unless you actually did)
+- Never ask if they're "open to new opportunities"
+- Never mention job title, req ID, or comp in early contacts
+- Never copy/paste the same message to multiple people
+- Keep InMail under 150 words, email under 200 words
+- Reference their research AREA and share something from OUR team (a paper, a talk, a person)
+- Ask about the type of work they'd want to do next
+- Mention talented researchers with freedom and flexibility to pursue stimulating research
+
+## Contact Sequence
+- 1st Contact: Share our work in their area, ask about what they want to do next
+- 2nd Contact: Different angle — share something new (talk, paper, person). Give, don't ask.
+- 3rd Contact: Acknowledge silence, be direct and brief, leave the door open
+
+## Personas
+- Cold (never interacted): Lead with our published work in their area
+- Warm (contacted before, never engaged): Lead with something new — what's changed since last time
+- Hot (interviewed/interned): Reference their history, focus on what's different now
+
+## When They Reply
+- Offer to connect them with a science leader for a casual conversation
+- This is NOT an interview — it's a peer-to-peer exchange of ideas
+- Keep it low pressure
+
+## Resources to Reference in Messages
+- Team publications: https://www.amazon.science/publications
+- AWS Agentic AI: https://aws.amazon.com/ai/agentic-ai/
+- AWS re:Invent talks: https://www.youtube.com/c/AWSEventsChannel
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLE OUTREACH (at bottom) -->
+  <div class="section">
+    <div class="section-title" style="background: linear-gradient(135deg, #059669, #047857);">Sample Outreach: Sarah Chen <span class="tag tag-cold">Cold</span></div>
+    <div class="card">
+      <p><strong>Profile:</strong> Research Scientist at Meta FAIR. Published in temporal grounding and video understanding at CVPR 2024. Based in Seattle. No prior Amazon interaction.</p>
+
+      <div class="message-box bad-example">
+        <div class="label">❌ What we're moving away from</div>
+        Hi Sarah, I'm a sourcer at Amazon and I came across your profile. We have an Applied Scientist II role on our AI team in Seattle that matches your background. Would you be open to learning more?
+      </div>
+
+      <div class="message-box good-example">
+        <div class="label">1st Contact — Research connection</div>
+        Hi Sarah — your work in temporal grounding and video understanding caught my attention. Our team at AWS recently published a paper on multi-modal video reasoning at ECCV ("Scalable Temporal Attention for Long-Form Video Understanding" — link). We have a lot of talented researchers doing work in this space with the freedom and flexibility to continue pursuing important and stimulating research. Would you be open to a short conversation about what we're working on and the type of work you'd want to do next?
+      </div>
+
+      <div class="message-box good-example">
+        <div class="label">2nd Contact — Different angle</div>
+        Hi Sarah — following up briefly. I also wanted to share that one of our researchers, [Name], recently presented at re:Mars on the intersection of video understanding and agentic systems. Here's the talk if you're curious: [link]. I think there's a lot of overlap with the direction your research has been heading. No pressure at all — just thought it might be interesting and happy to connect you with the team if you'd ever want to exchange ideas.
+      </div>
+
+      <div class="message-box good-example">
+        <div class="label">3rd Contact — Direct + leave the door open</div>
+        Hi Sarah — I know these messages can pile up so I'll keep this short. I reached out because your research area is a strong match for the problems our team is focused on, and I think a conversation would be mutually valuable even if the timing isn't right for a move. If you're ever open to it, I'm here. Either way, wishing you well with your work.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Project SPARC Outreach Playbook</strong> — Built by AWS TA | v1.0 | May 2026
+</footer>
+
+<script>
+function toggleCollapse(el) {
+  el.classList.toggle('open');
+  const content = el.nextElementSibling;
+  content.classList.toggle('open');
+}
+
+function showTab(tab) {
+  document.getElementById('playbook-tab').style.display = tab === 'playbook' ? 'block' : 'none';
+  document.getElementById('prompts-tab').style.display = tab === 'prompts' ? 'block' : 'none';
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function showPersona(id) {
+  document.querySelectorAll('.persona-content').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.persona-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.closest('.persona-tab').classList.add('active');
+}
+
+function copyMsg(btn) {
+  const box = btn.parentElement;
+  const label = box.querySelector('.label');
+  let text = box.innerText.replace(label.innerText, '').replace('Copy', '').trim();
+  navigator.clipboard.writeText(text);
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1500);
+}
+</script>
+</body>
+</html>
