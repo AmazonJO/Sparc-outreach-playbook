@@ -88,7 +88,7 @@ footer { text-align: center; padding: 30px 20px; color: #888; font-size: 12px; b
   <!-- TAB NAV -->
   <div style="display:flex;gap:8px;margin-bottom:24px;">
     <button class="nav-btn active" onclick="showTab('playbook')">Playbook</button>
-    <button class="nav-btn" onclick="showTab('prompts')">Outreach Drafting Tools & Prompts</button>
+    <button class="nav-btn" onclick="showTab('prompts')">Outreach Drafting AI Tools & Prompts</button>
   </div>
 
   <div id="playbook-tab">
@@ -168,7 +168,6 @@ footer { text-align: center; padding: 30px 20px; color: #888; font-size: 12px; b
             <li>Reference their research area</li>
             <li>Share a specific publication or talk from our team</li>
             <li>Ask about the type of work they want to do next</li>
-            <li>Keep it short (under 150 words InMail, under 200 email)</li>
             <li>Change the angle with each contact</li>
             <li>Offer to connect them with a science leader</li>
           </ul>
@@ -180,7 +179,6 @@ footer { text-align: center; padding: 30px 20px; color: #888; font-size: 12px; b
             <li>Ask if they're "open to new opportunities"</li>
             <li>Lead with the job title or req ID</li>
             <li>Copy/paste the same message to multiple people</li>
-            <li>Send more than 3 outreaches</li>
             <li>Include comp, benefits, or generic company info</li>
           </ul>
         </div>
@@ -210,12 +208,6 @@ footer { text-align: center; padding: 30px 20px; color: #888; font-size: 12px; b
           </ul>
         </div>
       </div>
-      <table style="margin-top:16px;">
-        <tr><th></th><th>InMail</th><th>Email</th></tr>
-        <tr><td><strong>Length</strong></td><td>Under 150 words</td><td>Under 200 words</td></tr>
-        <tr><td><strong>Tone</strong></td><td>More casual, conversational</td><td>Slightly more detailed</td></tr>
-        <tr><td><strong>Best for</strong></td><td>1st and 2nd contact</td><td>2nd and 3rd contact</td></tr>
-      </table>
     </div>
   </div>
 
@@ -228,10 +220,10 @@ footer { text-align: center; padding: 30px 20px; color: #888; font-size: 12px; b
 <div id="prompts-tab" style="display:none;" class="container">
 
   <div class="section">
-    <div class="section-title" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">Outreach Drafting Tools & Prompts</div>
+    <div class="section-title" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">Step 1: Gather & Review</div>
     <div class="card">
-      <p>Use these prompts with your AI tool (Kiro, ChatGPT, etc.) to help draft personalized outreach. The better the input, the better the output.</p>
-      <h3>What to gather before prompting:</h3>
+      <p>Before using the prompts below, gather this information about your prospect:</p>
+      <h3>What to gather and review before prompting:</h3>
       <ul>
         <li><strong>Prospect's LinkedIn profile or resume</strong> — copy/paste the relevant sections</li>
         <li><strong>Their recent publications</strong> — paper titles and topics (Google Scholar or conference proceedings)</li>
@@ -244,7 +236,7 @@ footer { text-align: center; padding: 30px 20px; color: #888; font-size: 12px; b
   </div>
 
   <div class="section">
-    <div class="section-title" style="background: linear-gradient(135deg, #0891b2, #0e7490);">Prompts by Persona</div>
+    <div class="section-title" style="background: linear-gradient(135deg, #0891b2, #0e7490);">Step 2: Use the Prompts (Kiro, AZA, QuickSight, etc.)</div>
 
     <!-- COLD -->
     <div class="collapsible" onclick="toggleCollapse(this)">
@@ -399,11 +391,6 @@ Their reply said: [PASTE THEIR REPLY]
         <div class="rc-title">AWS Agentic AI Solutions</div>
         <div class="rc-desc">Overview of agentic AI work at AWS — safe to share with candidates</div>
       </a>
-      <a href="https://aws.amazon.com/what-is/agentic-ai/" target="_blank" class="resource-card">
-        <div class="rc-icon">💡</div>
-        <div class="rc-title">What is Agentic AI</div>
-        <div class="rc-desc">AWS explainer on the space — good for context</div>
-      </a>
       <a href="https://aws.amazon.com/bedrock/" target="_blank" class="resource-card">
         <div class="rc-icon">🏗️</div>
         <div class="rc-title">Amazon Bedrock</div>
@@ -423,6 +410,31 @@ Their reply said: [PASTE THEIR REPLY]
         <div class="rc-icon">🔍</div>
         <div class="rc-title">Google Scholar</div>
         <div class="rc-desc">Look up candidate publications and citation counts</div>
+      </a>
+      <a href="https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale/" target="_blank" class="resource-card">
+        <div class="rc-icon">⚙️</div>
+        <div class="rc-title">Amazon Bedrock AgentCore</div>
+        <div class="rc-desc">The core platform for building and deploying AI agents at scale</div>
+      </a>
+      <a href="https://www.aboutamazon.com/news/aws/amazon-connect-ai-business-set" target="_blank" class="resource-card">
+        <div class="rc-icon">🧠</div>
+        <div class="rc-title">Amazon Connect Agentic AI Solutions</div>
+        <div class="rc-desc">4 new agentic products: supply chain, hiring, CX, healthcare</div>
+      </a>
+      <a href="https://aws.amazon.com/events/whats-next-with-aws/" target="_blank" class="resource-card">
+        <div class="rc-icon">📢</div>
+        <div class="rc-title">What's Next with AWS 2026</div>
+        <div class="rc-desc">Latest announcements including Amazon Quick and OpenAI partnership</div>
+      </a>
+      <a href="https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-and-claude-transforming-business-with-agentic-ai/" target="_blank" class="resource-card">
+        <div class="rc-icon">🤝</div>
+        <div class="rc-title">AgentCore + Claude</div>
+        <div class="rc-desc">How AgentCore transforms business with agentic AI</div>
+      </a>
+      <a href="https://aws.amazon.com/blogs/machine-learning/build-and-deploy-scalable-ai-agents-with-nvidia-nemo-amazon-bedrock-agentcore-and-strands-agents/" target="_blank" class="resource-card">
+        <div class="rc-icon">🔗</div>
+        <div class="rc-title">NVIDIA + AgentCore + Strands</div>
+        <div class="rc-desc">Multi-agent systems at scale with NVIDIA NeMo</div>
       </a>
     </div>
   </div>
